@@ -19,10 +19,14 @@ interface IGMediaItem {
   thumbnail_url?: string;
 }
 
-// In-memory cache to minimize external API calls across requests within a 1-hour window
+// In-memory cache to minimize external API calls across requests within a 5-minute window
 let cachedFeed: InstagramPost[] | null = null;
 let lastFetchedTime = 0;
-const CACHE_DURATION = 3600 * 1000; // 1 hour in milliseconds
+const CACHE_DURATION = 300 * 1000; // 5 minutes in milliseconds
+
+const CACHE_HEADERS = {
+  'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+};
 
 export async function GET() {
   const tokenData = await getActiveInstagramToken();
@@ -36,14 +40,14 @@ export async function GET() {
 
   const now = Date.now();
   if (cachedFeed && now - lastFetchedTime < CACHE_DURATION) {
-    return NextResponse.json({ data: cachedFeed, cached: true });
+    return NextResponse.json({ data: cachedFeed, cached: true }, { headers: CACHE_HEADERS });
   }
 
   try {
     const url = `https://graph.instagram.com/me/media?fields=id,media_type,media_url,permalink,caption,thumbnail_url&limit=12&access_token=${tokenData.accessToken}`;
 
     const response = await fetch(url, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 300 },
     });
 
     if (!response.ok) {
@@ -73,7 +77,7 @@ export async function GET() {
     cachedFeed = posts;
     lastFetchedTime = now;
 
-    return NextResponse.json({ data: posts });
+    return NextResponse.json({ data: posts }, { headers: CACHE_HEADERS });
   } catch (error: unknown) {
     // If the call failed with the stored token, check if process.env.INSTAGRAM_ACCESS_TOKEN has a fresh/different token
     const envToken = process.env.INSTAGRAM_ACCESS_TOKEN;
