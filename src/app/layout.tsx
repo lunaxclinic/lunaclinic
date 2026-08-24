@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { displayFont, sansFont, signatureFont } from '@/app/fonts';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { ScrollProvider } from '@/components/providers/ScrollProvider';
@@ -81,6 +82,7 @@ export default function RootLayout({
             </div>
           </ScrollProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
