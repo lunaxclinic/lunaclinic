@@ -16,7 +16,7 @@ export interface MeetDoctorProps {
 
 export function MeetDoctor({ className }: MeetDoctorProps) {
     const doctorImageUrl =
-        "https://res.cloudinary.com/dz5xgcfj/image/upload/v1787484561/DrNiharika_u3bmmm.png";
+        "https://res.cloudinary.com/dz5xgcfj/image/upload/v1787661827/drniharikahome_jy9oft.jpg";
 
     return (
         <section

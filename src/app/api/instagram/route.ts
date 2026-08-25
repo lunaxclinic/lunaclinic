@@ -19,6 +19,36 @@ interface IGMediaItem {
   thumbnail_url?: string;
 }
 
+// Pinned influencer / collaboration posts in desired priority order
+const PINNED_POST_SHORTCODES = [
+  'C6qk6OnylR3',
+  'DMSfkviJAex',
+  'DAIiYGmS8m-',
+  'C6WCw8dLLe7',
+  'C5i3tb8JTEd',
+  'C500TNaInth',
+];
+
+function prioritizePinnedPosts(rawPosts: InstagramPost[]): InstagramPost[] {
+  const pinnedList: InstagramPost[] = [];
+  const matchedIds = new Set<string>();
+
+  // 1. Match pinned posts in the exact requested priority order
+  for (const code of PINNED_POST_SHORTCODES) {
+    const found = rawPosts.find((p) => p.permalink.includes(code));
+    if (found && !matchedIds.has(found.id)) {
+      pinnedList.push(found);
+      matchedIds.add(found.id);
+    }
+  }
+
+  // 2. Keep the remaining recent posts
+  const remaining = rawPosts.filter((p) => !matchedIds.has(p.id));
+
+  // 3. Return pinned influencer posts on top followed by the regular feed
+  return [...pinnedList, ...remaining];
+}
+
 // In-memory cache to minimize external API calls across requests within a 5-minute window
 let cachedFeed: InstagramPost[] | null = null;
 let lastFetchedTime = 0;
@@ -44,7 +74,7 @@ export async function GET() {
   }
 
   try {
-    const url = `https://graph.instagram.com/me/media?fields=id,media_type,media_url,permalink,caption,thumbnail_url&limit=12&access_token=${tokenData.accessToken}`;
+    const url = `https://graph.instagram.com/me/media?fields=id,media_type,media_url,permalink,caption,thumbnail_url&limit=50&access_token=${tokenData.accessToken}`;
 
     const response = await fetch(url, {
       next: { revalidate: 300 },
@@ -67,12 +97,14 @@ export async function GET() {
       throw new Error('Invalid response structure from Instagram API');
     }
 
-    const posts: InstagramPost[] = json.data.map((item: IGMediaItem) => ({
+    const rawPosts: InstagramPost[] = json.data.map((item: IGMediaItem) => ({
       id: item.id,
       mediaUrl: item.media_type === 'VIDEO' ? item.thumbnail_url || item.media_url : item.media_url,
       permalink: item.permalink,
       caption: item.caption || '',
     }));
+
+    const posts = prioritizePinnedPosts(rawPosts);
 
     cachedFeed = posts;
     lastFetchedTime = now;
@@ -84,17 +116,19 @@ export async function GET() {
     if (envToken && envToken !== tokenData.accessToken) {
       try {
         console.log('[InstagramRoute] Stored token failed, attempting fallback to process.env.INSTAGRAM_ACCESS_TOKEN...');
-        const retryUrl = `https://graph.instagram.com/me/media?fields=id,media_type,media_url,permalink,caption,thumbnail_url&limit=12&access_token=${envToken}`;
+        const retryUrl = `https://graph.instagram.com/me/media?fields=id,media_type,media_url,permalink,caption,thumbnail_url&limit=50&access_token=${envToken}`;
         const retryRes = await fetch(retryUrl);
         if (retryRes.ok) {
           const retryJson = await retryRes.json();
           if (retryJson && Array.isArray(retryJson.data)) {
-            const retryPosts: InstagramPost[] = retryJson.data.map((item: IGMediaItem) => ({
+            const rawRetryPosts: InstagramPost[] = retryJson.data.map((item: IGMediaItem) => ({
               id: item.id,
               mediaUrl: item.media_type === 'VIDEO' ? item.thumbnail_url || item.media_url : item.media_url,
               permalink: item.permalink,
               caption: item.caption || '',
             }));
+
+            const retryPosts = prioritizePinnedPosts(rawRetryPosts);
 
             // Save the new working token into store
             const { saveInstagramToken } = await import('@/lib/instagram/token-store');

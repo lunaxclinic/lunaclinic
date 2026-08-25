@@ -105,7 +105,7 @@ export function TreatmentsMegaMenu({
                   onFocus={onFocus}
                   onBlur={onBlur}
                   className={cn(
-                    'relative py-4 px-1 font-sans text-xs tracking-[0.12em] uppercase transition-colors duration-200 focus:outline-none cursor-pointer group',
+                    'relative py-4 px-1 font-sans text-xs tracking-tight uppercase transition-colors duration-200 focus:outline-none cursor-pointer group',
                     isActive
                       ? 'text-botanical font-semibold'
                       : 'text-stone-gray hover:text-charcoal font-medium'

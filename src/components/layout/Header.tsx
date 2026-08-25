@@ -445,7 +445,7 @@ export function Header({ className, variant = 'dark' }: HeaderProps) {
                         onFocus={cancelCloseTimeout}
                         onBlur={startCloseTimeout}
                         className={cn(
-                          'relative py-4 px-1 font-sans text-xs tracking-[0.12em] uppercase transition-colors duration-200 focus:outline-none cursor-pointer group',
+                          'relative py-4 px-1 font-sans text-xs tracking-tight uppercase transition-colors duration-200 focus:outline-none cursor-pointer group',
                           activeConcernCategoryIdx === idx
                             ? 'text-botanical font-semibold'
                             : 'text-stone-gray hover:text-charcoal font-medium'
