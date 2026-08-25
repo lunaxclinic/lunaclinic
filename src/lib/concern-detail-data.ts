@@ -25,6 +25,7 @@ export interface SuitableTreatmentRef {
   name: string;
   slug: string;
   description: string;
+  href?: string;
 }
 
 export interface ConcernFAQItem {
@@ -109,12 +110,12 @@ function createGenericConcernData(slug: string): ConcernDetailData {
         ]
       : isSpecial
         ? [
-            { name: 'Medi Facials', slug: 'medi-facials', description: 'Physician-led clinical facials to manage skin congestion and hormonal breakouts.' },
+            { name: 'Medical Facials', slug: 'facials', href: '/clinical-facials', description: 'Physician-led clinical facials to manage skin congestion and hormonal breakouts.' },
             { name: 'PRP', slug: 'prp-hair', description: 'Autologous platelet therapy to stimulate follicles affected by hormonal thinning.' },
             { name: 'Chemical Peels', slug: 'chemical-peels', description: 'Targeted skin peeling to address persistent breakouts.' },
           ]
         : [
-            { name: 'Medi Facials', slug: 'medi-facials', description: 'Physician-led clinical facials for skin repair and deep hydration.' },
+            { name: 'Medical Facials', slug: 'facials', href: '/clinical-facials', description: 'Physician-led clinical facials for skin repair and deep hydration.' },
             { name: 'Chemical Peels', slug: 'chemical-peels', description: 'Controlled dermal exfoliation to treat acne, marks, and texture.' },
             { name: 'Micro-Needling / RF', slug: 'microneedling-rf', description: 'Advanced micro-channeling to rebuild collagen and refine texture.' },
           ];

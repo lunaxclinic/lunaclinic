@@ -58,6 +58,9 @@ const HAIR_COLUMNS = [
   },
 ];
 
+const getTreatmentHref = (t: { slug: string; href?: string }) =>
+  t.href || (t.slug === 'facials' || t.slug === 'medi-facials' ? '/clinical-facials' : `/treatments/${t.slug}`);
+
 export function TreatmentsMegaMenu({
   isOpen,
   onClose,
@@ -175,7 +178,7 @@ export function TreatmentsMegaMenu({
                     {SKIN_GROUPS[0]?.treatments.map((t) => (
                       <li key={t.slug}>
                         <Link
-                          href={`/treatments/${t.slug}`}
+                          href={getTreatmentHref(t)}
                           onClick={onClose}
                           onFocus={onFocus}
                           onBlur={onBlur}
@@ -202,7 +205,7 @@ export function TreatmentsMegaMenu({
                     {SKIN_GROUPS[1]?.treatments.map((t) => (
                       <li key={t.slug}>
                         <Link
-                          href={`/treatments/${t.slug}`}
+                          href={getTreatmentHref(t)}
                           onClick={onClose}
                           onFocus={onFocus}
                           onBlur={onBlur}
@@ -229,7 +232,7 @@ export function TreatmentsMegaMenu({
                     {SKIN_GROUPS[2]?.treatments.map((t) => (
                       <li key={t.slug}>
                         <Link
-                          href={`/treatments/${t.slug}`}
+                          href={getTreatmentHref(t)}
                           onClick={onClose}
                           onFocus={onFocus}
                           onBlur={onBlur}
@@ -256,7 +259,7 @@ export function TreatmentsMegaMenu({
                     {SKIN_GROUPS[3]?.treatments.map((t) => (
                       <li key={t.slug}>
                         <Link
-                          href={`/treatments/${t.slug}`}
+                          href={getTreatmentHref(t)}
                           onClick={onClose}
                           onFocus={onFocus}
                           onBlur={onBlur}
@@ -288,7 +291,7 @@ export function TreatmentsMegaMenu({
                       {col.treatments.map((t) => (
                         <li key={t.slug}>
                           <Link
-                            href={`/treatments/${t.slug}`}
+                            href={getTreatmentHref(t)}
                             onClick={onClose}
                             onFocus={onFocus}
                             onBlur={onBlur}
@@ -344,7 +347,7 @@ export function TreatmentsMegaMenu({
                       {col.treatments.map((t) => (
                         <li key={t.slug}>
                           <Link
-                            href={`/treatments/${t.slug}`}
+                            href={getTreatmentHref(t)}
                             onClick={onClose}
                             onFocus={onFocus}
                             onBlur={onBlur}

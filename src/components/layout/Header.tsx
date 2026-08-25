@@ -689,7 +689,7 @@ export function Header({ className, variant = 'dark' }: HeaderProps) {
                                                   {group.treatments.map((t) => (
                                                     <Link
                                                       key={t.slug}
-                                                      href={`/treatments/${t.slug}`}
+                                                      href={t.href || (t.slug === 'facials' || t.slug === 'medi-facials' ? '/clinical-facials' : `/treatments/${t.slug}`)}
                                                       onClick={() => {
                                                         setMobileOpen(false);
                                                         setMobileTreatmentsOpen(false);
@@ -727,7 +727,7 @@ export function Header({ className, variant = 'dark' }: HeaderProps) {
                                             {category.treatments?.map((t) => (
                                               <Link
                                                 key={t.slug}
-                                                href={`/treatments/${t.slug}`}
+                                                href={t.href || (t.slug === 'facials' || t.slug === 'medi-facials' ? '/clinical-facials' : `/treatments/${t.slug}`)}
                                                 onClick={() => {
                                                   setMobileOpen(false);
                                                   setMobileTreatmentsOpen(false);

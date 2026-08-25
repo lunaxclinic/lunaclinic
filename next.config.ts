@@ -20,6 +20,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/treatments/facials',
+        destination: '/clinical-facials',
+        permanent: true,
+      },
+      {
+        source: '/treatments/medi-facials',
+        destination: '/clinical-facials',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

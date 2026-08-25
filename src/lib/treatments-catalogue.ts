@@ -9,6 +9,7 @@ export interface CatalogueItem {
   name: string;
   slug: string; // → /treatments/[slug]
   description: string;
+  href?: string;
 }
 
 // ─── Treatment Group (used for grouped Skin section) ─────────────────────────
@@ -37,8 +38,7 @@ export const SKIN_GROUPS: TreatmentGroup[] = [
     groupName: 'Clinical Facials & Peels',
     treatments: [
       { name: 'Chemical Peels', slug: 'chemical-peels', description: 'Controlled dermal exfoliation to treat acne, marks, and texture.' },
-      { name: 'Medi Facials', slug: 'medi-facials', description: 'Physician-led clinical facials for skin repair and deep hydration.' },
-      { name: 'Facials', slug: 'facials', description: 'Custom clinical skin cleansing and rejuvenation protocols.' },
+      { name: 'Medical Facials', slug: 'facials', href: '/clinical-facials', description: 'Custom clinical skin cleansing and rejuvenation protocols.' },
       { name: 'Skin Polishing', slug: 'skin-polishing', description: 'Micro-dermabrasion exfoliation for instant surface smoothing.' },
       { name: 'Lymphatic Drainage', slug: 'lymphatic-drainage', description: 'Mechanical massage to reduce facial puffiness and support detoxification.' }
     ]

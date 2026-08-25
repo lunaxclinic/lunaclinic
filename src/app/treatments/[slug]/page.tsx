@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { getTreatmentBySlug } from '@/lib/treatment-data';
@@ -26,6 +26,12 @@ export async function generateMetadata(
   { params }: TreatmentPageProps
 ): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === 'facials' || slug === 'medi-facials') {
+    return {
+      title: 'Clinical Facials | Treatments | 22Luna',
+      description: 'Physician-led clinical facial protocols at 22Luna.',
+    };
+  }
   const treatment = getTreatmentBySlug(slug);
 
   if (!treatment) {
@@ -56,6 +62,9 @@ export async function generateMetadata(
 
 export default async function TreatmentDetailPage({ params }: TreatmentPageProps) {
   const { slug } = await params;
+  if (slug === 'facials' || slug === 'medi-facials') {
+    redirect('/clinical-facials');
+  }
   const treatment = getTreatmentBySlug(slug);
 
   if (!treatment) {

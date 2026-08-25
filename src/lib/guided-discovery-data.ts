@@ -32,6 +32,7 @@ export interface DiscoveryResult {
     name: string;
     slug: string;
     description: string;
+    href?: string;
   }>;
   whySuitable: string;
 }
@@ -92,14 +93,14 @@ export const DISCOVERY_QUESTIONS: DiscoveryQuestion[] = [
         label: 'Radiance & Smooth Texture',
         description: 'Restoring luster, clearing congestion, and evening out rough tone.',
         categoryWeights: { skin: 8, hair: 0, dental: 0, wellness: 3 },
-        suggestedTreatmentSlugs: ['medi-facials', 'chemical-peels', 'microneedling-rf'],
+        suggestedTreatmentSlugs: ['facials', 'chemical-peels', 'microneedling-rf'],
       },
       {
         id: 'pigment',
         label: 'Pigmentation & Sun Spots',
         description: 'Lightening melasma, stubborn dark marks, or sun exposure patches.',
         categoryWeights: { skin: 8, hair: 0, dental: 0, wellness: 1 },
-        suggestedTreatmentSlugs: ['chemical-peels', 'medi-facials', 'skin-resurfacing'],
+        suggestedTreatmentSlugs: ['chemical-peels', 'facials', 'skin-resurfacing'],
       },
       {
         id: 'firmness',
@@ -324,7 +325,7 @@ export function calculateDiscoveryResults(selectedOptionIds: string[]): Discover
       suggestedConcernNames: ['Pigmentation / Dullness / Melasma', 'Hair Loss', 'PCOS'],
       suggestedTreatments: [
         { name: 'PRP', slug: 'prp-hair', description: 'Autologous platelet therapy to stimulate follicles affected by hormonal thinning.' },
-        { name: 'Medi Facials', slug: 'medi-facials', description: 'Physician-led clinical facials to manage skin congestion.' },
+        { name: 'Medical Facials', slug: 'facials', href: '/clinical-facials', description: 'Physician-led clinical facials to manage skin congestion.' },
         { name: 'Anti Ageing', slug: 'anti-ageing', description: 'Structured preventative protocols targeting cellular aging.' },
       ],
       whySuitable:
@@ -339,7 +340,7 @@ export function calculateDiscoveryResults(selectedOptionIds: string[]): Discover
       'Based on what you shared, your focus centers around dermal resilience, texture refinement, tone clarity, and natural collagen support.',
     suggestedConcernNames: ['Acne', 'Acne Scars', 'Pigmentation / Dullness / Melasma'],
     suggestedTreatments: [
-      { name: 'Medi Facials', slug: 'medi-facials', description: 'Physician-led clinical facials for skin repair and deep hydration.' },
+      { name: 'Medical Facials', slug: 'facials', href: '/clinical-facials', description: 'Physician-led clinical facials for skin repair and deep hydration.' },
       { name: 'Chemical Peels', slug: 'chemical-peels', description: 'Controlled dermal exfoliation to treat acne, marks, and texture.' },
       { name: 'Micro-Needling / RF', slug: 'microneedling-rf', description: 'Advanced micro-channeling to rebuild collagen and refine texture.' },
     ],

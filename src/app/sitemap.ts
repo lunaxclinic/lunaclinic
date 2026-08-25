@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/contact',
     '/consultation',
     '/treatments',
+    '/clinical-facials',
     '/concerns',
     '/medical-tourism',
     '/shop',
@@ -33,7 +34,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Skin
   SKIN_GROUPS.forEach((group) => {
     group.treatments.forEach((t) => {
-      treatmentSlugs.push(t.slug);
+      if (!t.href && t.slug !== 'facials' && t.slug !== 'medi-facials') {
+        treatmentSlugs.push(t.slug);
+      }
     });
   });
 

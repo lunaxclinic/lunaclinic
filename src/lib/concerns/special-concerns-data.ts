@@ -46,8 +46,9 @@ export const SPECIAL_CONCERNS_DATA: Record<string, ConcernDetailData> = {
     ],
     suitableTreatments: [
       {
-        name: 'Medi Facials',
-        slug: 'medi-facials',
+        name: 'Medical Facials',
+        slug: 'facials',
+        href: '/clinical-facials',
         description: 'Doctor-led clinical facials with gentle pore extractions, calming serums, and cooling cryotherapy to soothe hormonal inflammation.',
       },
       {
@@ -80,7 +81,7 @@ export const SPECIAL_CONCERNS_DATA: Record<string, ConcernDetailData> = {
     faqs: [
       {
         question: 'Can PCOS-related acne and hair thinning be reversed?',
-        answer: 'Yes! By combining clinical dermatological treatments (medical peels, medi-facials, PRP) with balanced lifestyle habits and hormonal support, PCOS-related skin congestion and hair loss can be brought under complete, healthy control.',
+        answer: 'Yes! By combining clinical dermatological treatments (medical peels, clinical facials, PRP) with balanced lifestyle habits and hormonal support, PCOS-related skin congestion and hair loss can be brought under complete, healthy control.',
       },
       {
         question: 'Does laser hair removal work effectively for PCOS facial hair?',

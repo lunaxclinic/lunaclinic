@@ -17,7 +17,7 @@ export interface TreatmentCardProps {
 }
 
 export function TreatmentCard({ treatment, className, delay = 0, onClick, variant = 'light' }: TreatmentCardProps) {
-  const targetUrl = `/treatments/${treatment.slug}`;
+  const targetUrl = treatment.href || (treatment.slug === 'facials' || treatment.slug === 'medi-facials' ? '/clinical-facials' : `/treatments/${treatment.slug}`);
   const isDark = variant === 'dark';
 
   return (

@@ -125,9 +125,9 @@ export const SPECIALIZED_PROTOCOLS_DATA: Record<string, TreatmentData> = {
     ],
     journey: [
       { id: 'before', label: '6 Months Out', points: ['Initial diagnostic skin scan and smile assessment', 'Begin deep texture and pigmentation clearance'] },
-      { id: 'during', label: '2 Months Out', points: ['Teeth whitening session', 'Soft contour refinement and skin boosters'] },
-      { id: 'after', label: '2 Weeks Out', points: ['Gentle polish and calming medi-facials', 'Zero aggressive procedures'] },
-      { id: 'recovery', label: '48 Hours Out', points: ['Fire & Ice radiance facial + Vitaglow IV drip', 'Immaculate, photo-ready porcelain finish'] }
+      { id: 'during', label: '1 Month Out', points: ['Bespoke laser toning and micro-channeling', 'Collagen and elasticity stimulation'] },
+      { id: 'after', label: '2 Weeks Out', points: ['Gentle polish and calming clinical facials', 'Zero aggressive procedures'] },
+      { id: 'recovery', label: 'Wedding Week', points: ['Express radiance finish and hydration lock', 'Instant, flawless glow under lights'] }
     ],
     quickFacts: {
       duration: '3 to 6 month programs',
