@@ -204,29 +204,6 @@ function TierTherapeutic() {
 
 // ─── TIER 03: PRECISION PERFORMANCE ─────────────────────────────────────────
 
-const PRECISION_STEPS = [
-  {
-    step: '01',
-    title: 'Choose a Treatment',
-    desc: 'Select targeted active technology (Laser, RF, Micro-needling, or Cryo).',
-  },
-  {
-    step: '02',
-    title: 'Choose a Facial',
-    desc: 'Pair with medical-grade dermal infusions and nutrient deep-pore hydration.',
-  },
-  {
-    step: '03',
-    title: 'Enhancements & Add-Ons',
-    desc: 'Integrate LED chromotherapy, lymphatic drainage, or targeted ampoules.',
-  },
-  {
-    step: '04',
-    title: 'Doctor Review',
-    desc: 'Aesthetic physician checks skin tolerances and customizes active parameters.',
-  },
-];
-
 function TierPrecision() {
   return (
     <section className="relative w-full bg-moon-ivory border-b border-charcoal/[0.08] py-20 md:py-32 overflow-hidden">
@@ -238,88 +215,84 @@ function TierPrecision() {
       </span>
 
       <div className="max-w-site mx-auto px-6 md:px-8 lg:px-12 relative z-10">
-        {/* Top Header — Stacked on mobile, Justify-between on desktop */}
-        <div className="mb-16 md:mb-20">
-          {/* Eyebrow + Red Tag Row */}
-          <div className="flex items-center justify-between gap-4 mb-6">
-            <div className="flex items-center gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Header Column */}
+          <div className="lg:col-span-6 flex flex-col">
+            <div className="flex items-center gap-3 mb-6">
               <span className="w-6 h-px bg-botanical/60" />
               <span className="font-sans text-xs tracking-tight uppercase text-botanical font-medium">
                 03 / Level Three
               </span>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/25 text-red-600 font-sans text-xs tracking-tight uppercase font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-              Prescription Facial
-            </span>
-          </div>
 
-          {/* Heading (Left) + Paragraph (Right on desktop) */}
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-16">
             <h3
-              className="font-display font-light text-charcoal uppercase leading-[0.95] tracking-tight"
+              className="font-display font-light text-charcoal uppercase leading-[0.95] tracking-tight mb-6"
               style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)' }}
             >
               Precision Performance
               <br />
-              <span className="italic text-botanical font-light">Facial.</span>
+              <span className="italic text-botanical font-light">Facials.</span>
             </h3>
 
-            <p className="font-sans font-light text-stone-gray leading-[1.85] text-[15px] sm:text-base max-w-[500px]">
+            <p className="font-sans font-light text-stone-gray leading-[1.85] text-[15px] sm:text-base max-w-[500px] mb-8">
               High-efficacy, result-driven treatments. Using advanced devices and clinical-grade actives, these facials refine texture, enhance radiance, and address early signs of aging with measurable transformation.
             </p>
-          </div>
-        </div>
 
-        {/* 4-Stage Architectural Interactive Sequence */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-          {PRECISION_STEPS.map((item, idx) => (
-            <div
-              key={item.step}
-              className="relative bg-soft-ivory/60 border border-charcoal/[0.08] p-8 md:p-10 rounded-[2px] flex flex-col justify-between min-h-[270px] group hover:border-botanical/40 hover:bg-soft-ivory transition-all duration-500"
-            >
+            <div className="flex items-center gap-6 pt-6 border-t border-charcoal/[0.06]">
               <div>
-                <div className="flex items-center justify-between mb-8 pb-4 border-b border-charcoal/[0.06]">
-                  <span className="font-sans text-xs tracking-tight uppercase text-stone-gray/60 font-medium">
-                    STAGE {item.step}
-                  </span>
-                  {idx < PRECISION_STEPS.length - 1 ? (
-                    <span className="font-sans text-xs text-charcoal/30 group-hover:text-botanical transition-colors">
-                      →
+                <span className="block font-display text-xl text-charcoal font-light">Targeted</span>
+                <span className="font-sans text-xs uppercase tracking-tight text-stone-gray/60">Technology</span>
+              </div>
+              <div className="w-px h-8 bg-charcoal/[0.08]" />
+              <div>
+                <span className="block font-display text-xl text-botanical font-light">High Efficacy</span>
+                <span className="font-sans text-xs uppercase tracking-tight text-stone-gray/60">Outcome</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Clinical Doctor Consultation Notice */}
+          <div className="lg:col-span-6">
+            <div className="bg-soft-ivory border border-charcoal/[0.1] p-8 sm:p-10 md:p-12 rounded-[2px] relative flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between pb-4 mb-6 border-b border-charcoal/[0.08]">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-botanical animate-pulse" />
+                    <span className="font-sans text-xs tracking-tight uppercase text-botanical font-medium">
+                      Physician Review Required
                     </span>
-                  ) : (
-                    <span className="w-2 h-2 rounded-full bg-botanical" />
-                  )}
+                  </div>
+                  <span className="font-sans text-xs tracking-tight uppercase text-stone-gray/60">
+                    In-Clinic Protocol
+                  </span>
                 </div>
 
-                <h4 className="font-display text-[1.45rem] leading-snug font-light text-charcoal mb-3 group-hover:text-botanical transition-colors duration-300">
-                  {item.title}
+                <h4 className="font-display text-2xl sm:text-[1.75rem] font-light text-charcoal mb-4 leading-snug">
+                  Tailored to Your Skin Tolerances
                 </h4>
 
-                <p className="font-sans font-light text-stone-gray text-[14px] sm:text-[15px] leading-[1.7]">
-                  {item.desc}
+                <p className="font-sans font-light text-stone-gray text-[14.5px] sm:text-[15px] leading-[1.85] mb-6">
+                  These require doctor review or intervention as they are highly customized and advanced facials so if you want more information you need to drop by directly at the clinic and discuss it with us.
                 </p>
               </div>
 
-              <div className="mt-8 pt-3 border-t border-charcoal/[0.04] flex items-center justify-between text-xs tracking-tight uppercase text-stone-gray/50">
-                <span>Phase {item.step}</span>
-                <span>Calibrated</span>
+              <div className="pt-6 border-t border-charcoal/[0.08] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                <Link
+                  href="https://wa.me/918971725522?text=I%20would%20like%20to%20consult%20a%20doctor%20about%20Precision%20Performance%20Facials."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-botanical text-moon-ivory font-sans text-xs uppercase tracking-tight px-6 py-3.5 transition-all duration-300 hover:bg-botanical/90 group font-medium shadow-sm"
+                >
+                  <span>Consult With Our Doctors</span>
+                  <ArrowUpRight size={14} strokeWidth={1.8} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+
+                <span className="font-sans text-xs uppercase tracking-tight text-stone-gray/60 text-center sm:text-right">
+                  Luna Clinic • Indiranagar
+                </span>
               </div>
             </div>
-          ))}
-        </div>
-
-        {/* Action Link */}
-        <div className="mt-12 flex justify-start">
-          <Link
-            href="https://wa.me/918971725522?text=I%20would%20like%20to%20explore%20Precision%20Performance%20Facials."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-tight text-botanical hover:text-charcoal transition-colors duration-300 group font-medium"
-          >
-            Explore Precision Performance
-            <ArrowUpRight size={14} strokeWidth={1.8} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+          </div>
         </div>
       </div>
     </section>
@@ -340,8 +313,51 @@ function TierSuper() {
 
       <div className="max-w-site mx-auto px-6 md:px-8 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Clinical Doctor Consultation Notice */}
+          <div className="lg:col-span-6 order-2 lg:order-1">
+            <div className="bg-moon-ivory border border-charcoal/[0.1] p-8 sm:p-10 md:p-12 rounded-[2px] relative flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between pb-4 mb-6 border-b border-charcoal/[0.08]">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-botanical animate-pulse" />
+                    <span className="font-sans text-xs tracking-tight uppercase text-botanical font-medium">
+                      Physician Review Required
+                    </span>
+                  </div>
+                  <span className="font-sans text-xs tracking-tight uppercase text-stone-gray/60">
+                    Advanced Synergy
+                  </span>
+                </div>
+
+                <h4 className="font-display text-2xl sm:text-[1.75rem] font-light text-charcoal mb-4 leading-snug">
+                  Advanced Synergistic Modalities
+                </h4>
+
+                <p className="font-sans font-light text-stone-gray text-[14.5px] sm:text-[15px] leading-[1.85] mb-6">
+                  These require doctor review or intervention as they are highly customized and advanced facials so if you want more information you need to drop by directly at the clinic and discuss it with us.
+                </p>
+              </div>
+
+              <div className="pt-6 border-t border-charcoal/[0.08] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                <Link
+                  href="https://wa.me/918971725522?text=I%20would%20like%20to%20consult%20a%20doctor%20about%20Super%20Facials."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-botanical text-moon-ivory font-sans text-xs uppercase tracking-tight px-6 py-3.5 transition-all duration-300 hover:bg-botanical/90 group font-medium shadow-sm"
+                >
+                  <span>Consult With Our Doctors</span>
+                  <ArrowUpRight size={14} strokeWidth={1.8} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+
+                <span className="font-sans text-xs uppercase tracking-tight text-stone-gray/60 text-center sm:text-right">
+                  Luna Clinic • Indiranagar
+                </span>
+              </div>
+            </div>
+          </div>
+
           {/* Header Column */}
-          <div className="lg:col-span-5 flex flex-col">
+          <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col lg:pl-4">
             <div className="flex items-center gap-3 mb-6">
               <span className="w-6 h-px bg-botanical/60" />
               <span className="font-sans text-xs tracking-tight uppercase text-botanical font-medium">
@@ -358,88 +374,20 @@ function TierSuper() {
               <span className="italic text-botanical font-light">Facials.</span>
             </h3>
 
-            <p className="font-sans font-light text-stone-gray leading-[1.85] text-[15px] sm:text-base max-w-[440px]">
-              Next-level treatments that push results further. Concentrated actives and advanced synergistic techniques work simultaneously to deliver dramatic improvements in skin tone, elasticity, and cellular vitality.
+            <p className="font-sans font-light text-stone-gray leading-[1.85] text-[15px] sm:text-base max-w-[500px] mb-8">
+              Next-level treatments that push results further. Concentrated actives and advanced techniques work synergistically to deliver dramatic improvements in skin tone, texture, and vitality.
             </p>
-          </div>
 
-          {/* Bespoke Interactive Combination Architecture */}
-          <div className="lg:col-span-7 flex flex-col gap-5">
-            {/* Modular Option A */}
-            <div className="bg-moon-ivory border border-charcoal/[0.1] p-8 md:p-10 rounded-[2px] relative group hover:border-botanical transition-all duration-400">
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-charcoal/[0.06]">
-                <span className="font-sans text-xs tracking-tight uppercase text-stone-gray/60 font-medium">
-                  COMBINATION PATHWAY 01
-                </span>
-                <span className="font-sans text-xs tracking-tight uppercase text-botanical font-semibold">
-                  SYNERGY A
-                </span>
+            <div className="flex items-center gap-6 pt-6 border-t border-charcoal/[0.06]">
+              <div>
+                <span className="block font-display text-xl text-charcoal font-light">Synergistic</span>
+                <span className="font-sans text-xs uppercase tracking-tight text-stone-gray/60">Actives</span>
               </div>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h4 className="font-display text-2xl md:text-[1.85rem] font-light text-charcoal leading-tight">
-                    2 Treatments <span className="text-stone-gray font-light text-xl">+</span> 1 Facial
-                  </h4>
-                  <p className="font-sans font-light text-stone-gray text-[14px] sm:text-[15px] mt-1">
-                    Dual targeted clinical energy procedures merged with intensive restorative hydration.
-                  </p>
-                </div>
-                <span className="font-sans text-xs tracking-tight uppercase px-4 py-2 border border-charcoal/10 rounded-full text-charcoal/70 self-start sm:self-center shrink-0">
-                  Select
-                </span>
+              <div className="w-px h-8 bg-charcoal/[0.08]" />
+              <div>
+                <span className="block font-display text-xl text-botanical font-light">Dramatic</span>
+                <span className="font-sans text-xs uppercase tracking-tight text-stone-gray/60">Vitality</span>
               </div>
-            </div>
-
-            {/* Subtle Editorial Divider */}
-            <div className="flex items-center gap-4 px-4">
-              <div className="flex-1 h-px bg-charcoal/[0.1]" />
-              <span className="font-sans text-xs tracking-tight uppercase text-stone-gray/60 font-medium">
-                OR
-              </span>
-              <div className="flex-1 h-px bg-charcoal/[0.1]" />
-            </div>
-
-            {/* Modular Option B */}
-            <div className="bg-moon-ivory border border-charcoal/[0.1] p-8 md:p-10 rounded-[2px] relative group hover:border-botanical transition-all duration-400">
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-charcoal/[0.06]">
-                <span className="font-sans text-xs tracking-tight uppercase text-stone-gray/60 font-medium">
-                  COMBINATION PATHWAY 02
-                </span>
-                <span className="font-sans text-xs tracking-tight uppercase text-botanical font-semibold">
-                  SYNERGY B
-                </span>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h4 className="font-display text-2xl md:text-[1.85rem] font-light text-charcoal leading-tight">
-                    2 Facials <span className="text-stone-gray font-light text-xl">+</span> 1 Treatment
-                  </h4>
-                  <p className="font-sans font-light text-stone-gray text-[14px] sm:text-[15px] mt-1">
-                    Dual clinical infusion and enzyme renewal layered with one high-impact energy modality.
-                  </p>
-                </div>
-                <span className="font-sans text-xs tracking-tight uppercase px-4 py-2 border border-charcoal/10 rounded-full text-charcoal/70 self-start sm:self-center shrink-0">
-                  Select
-                </span>
-              </div>
-            </div>
-
-            {/* Doctor Review Mandatory Gate */}
-            <div className="bg-botanical text-moon-ivory p-6 md:p-8 rounded-[2px] flex items-center justify-between mt-2">
-              <div className="flex items-center gap-4">
-                <span className="w-2.5 h-2.5 rounded-full bg-gold shrink-0 animate-pulse" />
-                <div>
-                  <h5 className="font-display text-lg tracking-tight font-light">
-                    Clinical Doctor Review
-                  </h5>
-                  <p className="font-sans text-[14px] text-moon-ivory/80 font-light">
-                    Every bespoke super facial permutation is finalized by our aesthetic physicians.
-                  </p>
-                </div>
-              </div>
-              <span className="font-sans text-xs tracking-tight uppercase text-gold shrink-0 hidden sm:block font-medium">
-                Required Step
-              </span>
             </div>
           </div>
         </div>
