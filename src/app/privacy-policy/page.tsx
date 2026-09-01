@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   title: 'Privacy Policy | 22Luna Sanctuary',
   description: 'How we collect, store, and protect your personal and medical information at 22Luna.',
   alternates: {
-    canonical: 'https://22luna.in/privacy-policy',
+    canonical: 'https://22lunaclinic.com/privacy-policy',
   },
   openGraph: {
     title: 'Privacy Policy | 22Luna Sanctuary',
     description: 'How we collect, store, and protect your personal and medical information at 22Luna.',
-    url: 'https://22luna.in/privacy-policy',
+    url: 'https://22lunaclinic.com/privacy-policy',
     images: [
       {
         url: 'https://res.cloudinary.com/dz5xgcfj/image/upload/v1785397953/bedding_qudetj.png',
@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
           <div className="space-y-8 text-stone-gray font-sans font-light text-[0.92rem] sm:text-[0.98rem] leading-[1.8] tracking-wide w-full">
             
             <p>
-              This Privacy Policy describes how 22 Luna collects, uses, and discloses your personal information when you visit, use our services, or book appointments from https://22luna.in/ or otherwise communicate with us. For purposes of this Privacy Policy, &quot;you&quot; and &quot;your&quot; means you as the user of the Services, whether you are a customer, website visitor, or another individual whose information we have collected under this Privacy Policy.
+              This Privacy Policy describes how 22 Luna collects, uses, and discloses your personal information when you visit, use our services, or book appointments from https://22lunaclinic.com/ or otherwise communicate with us. For purposes of this Privacy Policy, &quot;you&quot; and &quot;your&quot; means you as the user of the Services, whether you are a customer, website visitor, or another individual whose information we have collected under this Privacy Policy.
             </p>
 
             <p>

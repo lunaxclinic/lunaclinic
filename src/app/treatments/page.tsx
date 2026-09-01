@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   description:
     'Explore our curated portfolio of skin, hair, dental, and wellness treatments. Grouped by concern and category to help you navigate with confidence.',
   alternates: {
-    canonical: 'https://22luna.in/treatments',
+    canonical: 'https://22lunaclinic.com/treatments',
   },
   openGraph: {
     title: 'Our Treatments | 22Luna Sanctuary',
     description: 'Explore our curated portfolio of skin, hair, dental, and wellness treatments. Grouped by concern and category to help you navigate with confidence.',
-    url: 'https://22luna.in/treatments',
+    url: 'https://22lunaclinic.com/treatments',
     images: [
       {
         url: 'https://res.cloudinary.com/dz5xgcfj/image/upload/v1785397953/instruments_cstpp8.png',

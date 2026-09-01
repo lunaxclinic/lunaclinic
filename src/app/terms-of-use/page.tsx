@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   title: 'Terms of Use | 22Luna Sanctuary',
   description: 'Website terms, medical disclaimers, and consultation policies at 22Luna.',
   alternates: {
-    canonical: 'https://22luna.in/terms-of-use',
+    canonical: 'https://22lunaclinic.com/terms-of-use',
   },
   openGraph: {
     title: 'Terms of Use | 22Luna Sanctuary',
     description: 'Website terms, medical disclaimers, and consultation policies at 22Luna.',
-    url: 'https://22luna.in/terms-of-use',
+    url: 'https://22lunaclinic.com/terms-of-use',
     images: [
       {
         url: 'https://res.cloudinary.com/dz5xgcfj/image/upload/v1785397953/bedding_qudetj.png',
@@ -61,7 +61,7 @@ export default function TermsOfUsePage() {
           <div className="space-y-8 text-stone-gray font-sans font-light text-[0.92rem] sm:text-[0.98rem] leading-[1.8] tracking-wide w-full">
             
             <p>
-              Welcome to 22Luna! These Terms &amp; Conditions (the &quot;Terms&quot;) govern your use of our website (22luna.in) and all content and services provided through it. By accessing or using our website, you agree to these Terms. Please note that we may update these Terms periodically, and it is your responsibility to review them. If you do not agree to these Terms, please refrain from using our website.
+              Welcome to 22Luna! These Terms &amp; Conditions (the &quot;Terms&quot;) govern your use of our website (22lunaclinic.com) and all content and services provided through it. By accessing or using our website, you agree to these Terms. Please note that we may update these Terms periodically, and it is your responsibility to review them. If you do not agree to these Terms, please refrain from using our website.
             </p>
 
             <div className="space-y-3 pt-4">
@@ -124,7 +124,7 @@ export default function TermsOfUsePage() {
                 Limitation of Liability
               </h2>
               <p>
-                In no event shall 22Luna.in, its founders, owners, employees, agents, or service providers (collectively, &quot;Protected Entities&quot;) be liable for any direct, indirect, special, punitive, consequential, or incidental damages arising from or related to the use of our website. Users assume full responsibility for any adverse outcomes.
+                In no event shall 22lunaclinic.com, its founders, owners, employees, agents, or service providers (collectively, &quot;Protected Entities&quot;) be liable for any direct, indirect, special, punitive, consequential, or incidental damages arising from or related to the use of our website. Users assume full responsibility for any adverse outcomes.
               </p>
             </div>
 
@@ -133,7 +133,7 @@ export default function TermsOfUsePage() {
                 Copyright &amp; Prohibited Use
               </h2>
               <p>
-                All textual content on this website is the copyright of 22Luna.in, registered in Bangalore, India. No part of this website may be used without prior written consent from 22Luna.in. Commercial use, distribution, or promotion of website content is strictly prohibited. Users may not download, distribute, display, publish, copy, reproduce, transmit, create derivative works from, sell, or otherwise exploit any content available on our website.
+                All textual content on this website is the copyright of 22lunaclinic.com, registered in Bangalore, India. No part of this website may be used without prior written consent from 22lunaclinic.com. Commercial use, distribution, or promotion of website content is strictly prohibited. Users may not download, distribute, display, publish, copy, reproduce, transmit, create derivative works from, sell, or otherwise exploit any content available on our website.
               </p>
             </div>
 
